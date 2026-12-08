@@ -1,0 +1,23 @@
+# Python environments
+.venv/
+venv/
+env/
+work/
+
+# C++ project
+cpp_work/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+
+# Python cache and build output
+__pycache__/
+*.py[cod]
+build/
+dist/
+
+# Local data and generated binaries
+*.sqlite3
+*.exe
