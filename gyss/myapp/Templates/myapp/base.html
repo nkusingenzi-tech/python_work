@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>{% block title %}Python Work{% endblock %}</title></head>
+<body>
+<nav>
+  <a href="{% url 'home' %}">Home</a> |
+  <a href="{% url 'user_list' %}">Users</a> |
+  <a href="{% url 'post_list' %}">Posts</a> |
+  <a href="{% url 'tag_list' %}">Tags</a>
+</nav>
+<hr>
+{% block content %}{% endblock %}
+</body>
+</html>

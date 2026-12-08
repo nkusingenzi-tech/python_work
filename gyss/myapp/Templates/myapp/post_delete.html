@@ -1,0 +1,7 @@
+{% extends "myapp/base.html" %}
+{% block title %}Delete {{ post.title }}{% endblock %}
+{% block content %}
+<h1>Delete post</h1><p>Delete “{{ post.title }}” by {{ post.profile.user.username }}?</p>
+<form method="post">{% csrf_token %}<button type="submit">Delete</button></form>
+<a href="{% url 'post_detail' post.pk %}">Cancel</a>
+{% endblock %}

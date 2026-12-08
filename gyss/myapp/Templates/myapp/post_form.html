@@ -1,0 +1,7 @@
+{% extends "myapp/base.html" %}
+{% block title %}{{ action|default:"Write" }} a post{% endblock %}
+{% block content %}
+<h1>{{ action|default:"Write" }} a post for {{ author.user.username }}</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Save</button></form>
+{% endblock %}
+

@@ -1,11 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-   
-    <title>Document</title>
-</head>
-<body>
-    HELLO!!!!!
-
-</body>
-</html>
+{% extends "myapp/base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1>Relationship demo</h1>
+<p>A profile can have many posts, and posts can have many tags.</p>
+<p><a href="{% url 'post_list' %}">Browse posts</a> · <a href="{% url 'tag_list' %}">Browse tags</a></p>
+{% endblock %}

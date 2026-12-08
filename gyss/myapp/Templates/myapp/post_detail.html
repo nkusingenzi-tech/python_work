@@ -1,0 +1,9 @@
+{% extends "myapp/base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<h1>{{ post.title }}</h1>
+<p>By <a href="{% url 'profile_posts' post.profile_id %}">{{ post.profile.user.username }}</a> · {{ post.created_at|date:"d M Y H:i" }}</p>
+<div>{{ post.content|linebreaks }}</div>
+<p>Tags: {% for tag in post.tags.all %}<a href="{% url 'tag_detail' tag.pk %}">{{ tag.name }}</a>{% empty %}none{% endfor %}</p>
+<p><a href="{% url 'post_update' post.pk %}">Edit</a> | <a href="{% url 'post_delete' post.pk %}">Delete</a> | <a href="{% url 'post_list' %}">All posts</a></p>
+{% endblock %}

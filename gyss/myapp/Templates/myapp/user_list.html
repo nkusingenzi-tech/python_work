@@ -1,0 +1,9 @@
+{% extends "myapp/base.html" %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<h1>Users</h1>
+<table><thead><tr><th>Username</th><th>Posts</th></tr></thead><tbody>
+{% for u in users %}<tr><td>{{ u.username }}</td><td><a href="{% url 'user_posts' u.id %}">{{ u.profile.posts.count }} post(s)</a></td></tr>
+{% empty %}<tr><td colspan="2">No users with profiles yet. Create a User and Profile in the admin.</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}
