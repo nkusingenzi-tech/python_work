@@ -1,4 +1,5 @@
 from django.contrib.auth.models import User
+from django.db.models import Count, F
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import PostForm, TagForm
@@ -10,7 +11,10 @@ def hello(request):
 
 
 def user_list(request):
-    users = User.objects.filter(profile__isnull=False).order_by("username")
+    users = User.objects.annotate(
+        profile_pk=F("profile__pk"),
+        post_count=Count("profile__posts", distinct=True),
+    ).order_by("username")
     return render(request, "myapp/user_list.html", {"users": users})
 
 
@@ -73,7 +77,11 @@ def post_update(request, pk):
             return redirect("post_detail", pk=post.pk)
     else:
         form = PostForm(instance=post)
-    return render(request, "myapp/post_form.html", {"form": form, "author": post.profile, "action": "Update"})
+    return render(
+        request,
+        "myapp/post_form.html",
+        {"form": form, "author": post.profile, "action": "Update"},
+    )
 
 
 def post_delete(request, pk):
